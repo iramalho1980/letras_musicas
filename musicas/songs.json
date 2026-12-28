@@ -1,24 +1,8 @@
 {
   "app": "TrHUB",
   "version": 1,
-  "updated": 1798467145529,
+  "updated": 1798467595517,
   "songs": [
-    {
-      "id": "my6f7yxdh94ygm",
-      "name": "Amor Perfeito",
-      "key": "G",
-      "lyrics": "Amor Perfeito\nRoberto Carlos\n\nFecho os olhos pra não ver passar o tempo\nSinto falta de você\nAnjo bom, amor perfeito no meu peito\nSem você não sei viver\nVem, que eu conto os dias\nConto as horas pra te ver\nEu não consigo te esquecer\nCada minuto é muito tempo sem você\nSem você\n\nOs segundos vão passando lentamente\nNão tem hora pra chegar\nAté quando te querendo, te amando\nCoração quer te encontrar\nVem, que nos seus braços esse amor é uma canção\nE eu não consigo te esquecer\nCada minuto é muito tempo sem você\nSem você\n\nEu não vou saber me acostumar\nSem sua mão pra me acalmar\nSem seu olhar pra me entender\nSem seu carinho, amor, sem você\nVem me tirar da solidão\nFazer feliz meu coração\nJá não importa quem errou\nO que passou, passou, então vem\nVem, vem, vem\n\nEu não vou saber me acostumar\nSem sua mão pra me acalmar\nSem seu olhar pra me entender\nSem seu carinho, amor, sem você\nVem me tirar da solidão\nFazer feliz meu coração\nJá não importa quem errou\nO que passou, passou, então vem\n\nQue eu conto os dias, conto as horas pra te ver\nEu não consigo te esquecer\nCada minuto é muito tempo sem você\nSem você\nQue nos seus braços esse amor é uma canção\nE eu não consigo te esquecer\nCada minuto é muito tempo sem você\nSem você",
-      "t": 1798410572689,
-      "u": 1798410572689
-    },
-    {
-      "id": "my6fa2qxisue5f",
-      "name": "To Fazendo falta",
-      "key": "G",
-      "lyrics": "Tô Fazendo Falta\nJoanna\n\nOntem te encontrei\nVocê estava tão bonito\nDemais, parecia até que nada aconteceu\n\nJeito de quem está feliz\nDe quem está de bem com a vida\nSei lá, mas alguma coisa não me convenceu\n\nE ainda faz de conta\nQue não está nem aí pra mim\nMas você não me engana\nSei que você ainda tá afim\n\nMe diz pra que fazer assim\n\nVocê pode ter um tempo pra pensar\nE uma eternidade pra se arrepender\nTá na cara, dá pra ver no seu olhar\nTô fazendo muita falta pra você\n\nÉ loucura não ouvir o coração\nDesse jeito, a gente pede pra sofrer\nEu não quero te ver na solidão\nTô fazendo muita falta pra você\n\nOntem te encontrei\nVocê estava tão bonito\nDemais, parecia até que nada aconteceu\n\nJeito de quem está feliz\nDe quem está de bem com a vida\nSei lá, mas alguma coisa não me convenceu\n\nE ainda faz de conta\nQue não está nem aí pra mim\nMas você não me engana\nSei que você ainda tá afim\n\nMe diz pra que fazer assim\n\nVocê pode ter um tempo pra pensar\nE uma eternidade pra se arrepender\nTá na cara, dá pra ver no seu olhar\nTô fazendo muita falta pra você\n\nÉ loucura não ouvir o coração\nDesse jeito, a gente pede pra sofrer\nEu não quero te ver na solidão\nTô fazendo muita falta pra você\n\nTô fazendo falta, tô fazendo falta\nTô fazendo falta, falta pra você\nTô fazendo falta, tô fazendo falta\nTô fazendo falta, falta pra você\n\nVocê pode ter um tempo pra pensar (tô fazendo falta)\nE uma eternidade pra se arrepender (tô fazendo falta)\nTá na cara, dá pra ver no seu olhar (tô fazendo falta)\nTô fazendo muita falta pra você (falta pra você)\n\nÉ loucura não ouvir o coração (tô fazendo falta)\nDesse jeito, a gente pede pra sofrer (tô fazendo falta)\nEu não quero te ver na solidão (tô fazendo falta)\nTô fazendo muita falta pra você (falta pra você)",
-      "t": 1798410670953,
-      "u": 1798410670953
-    },
     {
       "id": "my76wp43tr9obi",
       "name": "Evidencias",
@@ -74,6 +58,22 @@
       "lyrics": "Tô Fazendo Falta\nJoanna\n\nOntem te encontrei\nVocê estava tão bonito\nDemais, parecia até que nada aconteceu\n\nJeito de quem está feliz\nDe quem está de bem com a vida\nSei lá, mas alguma coisa não me convenceu\n\nE ainda faz de conta\nQue não está nem aí pra mim\nMas você não me engana\nSei que você ainda tá afim\n\nMe diz pra que fazer assim\n\nVocê pode ter um tempo pra pensar\nE uma eternidade pra se arrepender\nTá na cara, dá pra ver no seu olhar\nTô fazendo muita falta pra você\n\nÉ loucura não ouvir o coração\nDesse jeito, a gente pede pra sofrer\nEu não quero te ver na solidão\nTô fazendo muita falta pra você\n\nOntem te encontrei\nVocê estava tão bonito\nDemais, parecia até que nada aconteceu\n\nJeito de quem está feliz\nDe quem está de bem com a vida\nSei lá, mas alguma coisa não me convenceu\n\nE ainda faz de conta\nQue não está nem aí pra mim\nMas você não me engana\nSei que você ainda tá afim\n\nMe diz pra que fazer assim\n\nVocê pode ter um tempo pra pensar\nE uma eternidade pra se arrepender\nTá na cara, dá pra ver no seu olhar\nTô fazendo muita falta pra você\n\nÉ loucura não ouvir o coração\nDesse jeito, a gente pede pra sofrer\nEu não quero te ver na solidão\nTô fazendo muita falta pra você\n\nTô fazendo falta, tô fazendo falta\nTô fazendo falta, falta pra você\nTô fazendo falta, tô fazendo falta\nTô fazendo falta, falta pra você\n\nVocê pode ter um tempo pra pensar (tô fazendo falta)\nE uma eternidade pra se arrepender (tô fazendo falta)\nTá na cara, dá pra ver no seu olhar (tô fazendo falta)\nTô fazendo muita falta pra você (falta pra você)\n\nÉ loucura não ouvir o coração (tô fazendo falta)\nDesse jeito, a gente pede pra sofrer (tô fazendo falta)\nEu não quero te ver na solidão (tô fazendo falta)\nTô fazendo muita falta pra você (falta pra você)",
       "t": 1798460576023,
       "u": 1798460576023
+    },
+    {
+      "id": "my6f7yxdh94ygm",
+      "name": "Amor Perfeito",
+      "key": "G",
+      "lyrics": "Amor Perfeito\nRoberto Carlos\n\nFecho os olhos pra não ver passar o tempo\nSinto falta de você\nAnjo bom, amor perfeito no meu peito\nSem você não sei viver\nVem, que eu conto os dias\nConto as horas pra te ver\nEu não consigo te esquecer\nCada minuto é muito tempo sem você\nSem você\n\nOs segundos vão passando lentamente\nNão tem hora pra chegar\nAté quando te querendo, te amando\nCoração quer te encontrar\nVem, que nos seus braços esse amor é uma canção\nE eu não consigo te esquecer\nCada minuto é muito tempo sem você\nSem você\n\nEu não vou saber me acostumar\nSem sua mão pra me acalmar\nSem seu olhar pra me entender\nSem seu carinho, amor, sem você\nVem me tirar da solidão\nFazer feliz meu coração\nJá não importa quem errou\nO que passou, passou, então vem\nVem, vem, vem\n\nEu não vou saber me acostumar\nSem sua mão pra me acalmar\nSem seu olhar pra me entender\nSem seu carinho, amor, sem você\nVem me tirar da solidão\nFazer feliz meu coração\nJá não importa quem errou\nO que passou, passou, então vem\n\nQue eu conto os dias, conto as horas pra te ver\nEu não consigo te esquecer\nCada minuto é muito tempo sem você\nSem você\nQue nos seus braços esse amor é uma canção\nE eu não consigo te esquecer\nCada minuto é muito tempo sem você\nSem você",
+      "t": 1798410572689,
+      "u": 1798410572689
+    },
+    {
+      "id": "my6fa2qxisue5f",
+      "name": "To Fazendo falta",
+      "key": "G",
+      "lyrics": "Tô Fazendo Falta\nJoanna\n\nOntem te encontrei\nVocê estava tão bonito\nDemais, parecia até que nada aconteceu\n\nJeito de quem está feliz\nDe quem está de bem com a vida\nSei lá, mas alguma coisa não me convenceu\n\nE ainda faz de conta\nQue não está nem aí pra mim\nMas você não me engana\nSei que você ainda tá afim\n\nMe diz pra que fazer assim\n\nVocê pode ter um tempo pra pensar\nE uma eternidade pra se arrepender\nTá na cara, dá pra ver no seu olhar\nTô fazendo muita falta pra você\n\nÉ loucura não ouvir o coração\nDesse jeito, a gente pede pra sofrer\nEu não quero te ver na solidão\nTô fazendo muita falta pra você\n\nOntem te encontrei\nVocê estava tão bonito\nDemais, parecia até que nada aconteceu\n\nJeito de quem está feliz\nDe quem está de bem com a vida\nSei lá, mas alguma coisa não me convenceu\n\nE ainda faz de conta\nQue não está nem aí pra mim\nMas você não me engana\nSei que você ainda tá afim\n\nMe diz pra que fazer assim\n\nVocê pode ter um tempo pra pensar\nE uma eternidade pra se arrepender\nTá na cara, dá pra ver no seu olhar\nTô fazendo muita falta pra você\n\nÉ loucura não ouvir o coração\nDesse jeito, a gente pede pra sofrer\nEu não quero te ver na solidão\nTô fazendo muita falta pra você\n\nTô fazendo falta, tô fazendo falta\nTô fazendo falta, falta pra você\nTô fazendo falta, tô fazendo falta\nTô fazendo falta, falta pra você\n\nVocê pode ter um tempo pra pensar (tô fazendo falta)\nE uma eternidade pra se arrepender (tô fazendo falta)\nTá na cara, dá pra ver no seu olhar (tô fazendo falta)\nTô fazendo muita falta pra você (falta pra você)\n\nÉ loucura não ouvir o coração (tô fazendo falta)\nDesse jeito, a gente pede pra sofrer (tô fazendo falta)\nEu não quero te ver na solidão (tô fazendo falta)\nTô fazendo muita falta pra você (falta pra você)",
+      "t": 1798410670953,
+      "u": 1798410670953
     },
     {
       "id": "my79pg98aghxp2",
