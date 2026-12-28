@@ -1,7 +1,7 @@
 {
   "app": "TrHUB",
   "version": 1,
-  "updated": 1798457134808,
+  "updated": 1798457205224,
   "songs": [
     {
       "id": "my76wp43tr9obi",
@@ -16,8 +16,10 @@
     {
       "id": "default",
       "name": "Repertório",
-      "songs": [],
-      "u": 0
+      "songs": [
+        "my76wp43tr9obi"
+      ],
+      "u": 1798457202995
     }
   ],
   "repTomb": {},
