@@ -1,0 +1,16 @@
+{
+  "app": "TrHUB",
+  "version": 1,
+  "updated": 1798455568357,
+  "songs": [],
+  "reps": [
+    {
+      "id": "default",
+      "name": "Repertório",
+      "songs": [],
+      "u": 0
+    }
+  ],
+  "repTomb": {},
+  "tomb": {}
+}
