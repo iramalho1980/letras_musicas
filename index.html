@@ -118,6 +118,47 @@ main{max-width:860px;margin:0 auto;padding:18px 12px 70px;display:flex;flex-dire
 .card.collapsed .cwrap{grid-template-rows:0fr}
 .card.collapsed .cbody{visibility:hidden;transition:visibility 0s .35s}
 
+/* ---------- repertórios ---------- */
+.reptop{display:flex;align-items:center;gap:12px;padding:14px 16px 14px 20px;border-radius:26px}
+.reptop h2{font-weight:300;font-size:20px;flex:1}
+.repcards{display:flex;flex-direction:column;gap:18px}
+.racts{display:flex;gap:6px;margin-left:8px}
+.rcard .chead h2{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.25}
+.rcard .cnt{margin-left:0}
+.rcard .chev{margin-left:0}
+.rcard .racts .ib{width:34px;height:34px}
+.rcard .racts .ib svg{width:16px;height:16px}
+.pklist{display:grid;gap:8px;margin:6px 0 20px;max-height:50vh;overflow:auto;text-align:left}
+.pkrow{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;border:1px solid transparent;background:rgba(255,255,255,.06);text-align:left;font-size:16px;transition:background .2s,border-color .2s}
+.pkrow:hover{background:rgba(255,255,255,.12)}
+.pkrow.on{background:rgba(111,216,198,.14);border-color:rgba(111,216,198,.45)}
+.pkchk{width:24px;height:24px;border-radius:8px;border:1.5px solid rgba(255,255,255,.3);display:grid;place-items:center;color:#06231e}
+.pkrow.on .pkchk{background:var(--pool);border-color:var(--pool)}
+.pkchk svg{width:15px;height:15px}
+.pkcnt{font-size:12px;color:var(--muted)}
+.dlg.small form .btns{justify-content:center}
+@media (max-width:600px){.rcard .cnt{display:none}.reptop{padding:12px 12px 12px 16px}}
+
+/* ---------- github ---------- */
+.ghform input[type=text],.ghform input[type=password]{width:100%;padding:13px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.11);background:rgba(0,0,0,.28);outline:none;font-size:16px;transition:border-color .2s,box-shadow .2s}
+.ghform input[type=text]:focus,.ghform input[type=password]:focus{border-color:rgba(255,140,0,.75);box-shadow:0 0 0 4px rgba(255,140,0,.14)}
+@media (max-width:600px){.ghgrid{grid-template-columns:1fr}}
+.ghgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ghform{display:grid;gap:14px}
+.chk{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--orange);flex:none}
+.ghstatus{padding:12px 16px;border-radius:16px;background:rgba(0,0,0,.25);font-size:14px;color:var(--muted);overflow-wrap:anywhere;border-left:3px solid rgba(255,255,255,.2)}
+.ghstatus.ok{border-left-color:var(--pool);color:var(--text)}
+.ghstatus.err{border-left-color:var(--red);color:#ffb3ab}
+.ghstatus.busy{border-left-color:var(--orange)}
+.ghnote{font-size:13px;color:var(--muted);line-height:1.55}
+.ghnote a{color:var(--pool)}
+.ib.busy svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#btnSync{width:42px;height:42px;background:rgba(255,255,255,.08)}
+#btnSync.err{color:var(--red)}
+#btnSync.ok{color:var(--pool)}
+
 /* ---------- formulário ---------- */
 form{display:grid;gap:16px;margin-bottom:26px;padding-bottom:26px;border-bottom:1px solid var(--line)}
 .row2{display:grid;grid-template-columns:1fr 160px;gap:14px}
@@ -294,6 +335,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
       </div>
       <div class="ttl">Letras de Músicas</div>
       <div class="spacer"></div>
+      <button class="ib" id="btnSync" type="button" title="Sincronizar com o GitHub" aria-label="Sincronizar com o GitHub"></button>
       <button class="pill" id="btnFolder" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="plbl">Selecionar pasta</span></button>
     </div>
   </header>
@@ -301,7 +343,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   <main>
     <section class="stats glass" aria-label="Resumo">
       <div class="stat"><small>Músicas</small><strong id="stSongs">0</strong></div>
-      <div class="stat"><small>No repertório</small><strong id="stRep">0</strong></div>
+      <div class="stat"><small>Repertórios</small><strong id="stRep">0</strong></div>
       <div class="stat"><small>PDFs na pasta</small><strong id="stPdfs">0</strong></div>
     </section>
 
@@ -326,14 +368,20 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
       <ol class="songs" id="songList"></ol>
     </section>
 
-    <section class="card glass" aria-labelledby="hRep">
-      <div class="chead"><span class="cico pool" id="icoRep"></span><h2 id="hRep">Repertório</h2><span class="cnt" id="cntRep" hidden></span></div>
-      <div id="repBox"></div>
+    <section class="reptop glass" aria-label="Repertórios">
+      <span class="cico pool" id="icoReps"></span><h2>Repertórios</h2>
+      <button class="btn sm teal" id="btnNewRep" type="button"></button>
     </section>
+    <div class="repcards" id="repCards"></div>
 
     <section class="card glass" aria-labelledby="hPdfs">
       <div class="chead"><span class="cico pool" id="icoPdf"></span><h2 id="hPdfs">PDFs salvos</h2></div>
       <div id="pdfBox"></div>
+    </section>
+
+    <section class="card glass" aria-labelledby="hGh">
+      <div class="chead"><span class="cico" id="icoGh"></span><h2 id="hGh">GitHub</h2><span class="cnt" id="ghChip">Somente leitura</span></div>
+      <div id="ghBox"></div>
     </section>
   </main>
 </div>
@@ -372,6 +420,27 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
       <button class="ib" id="pClose" type="button" title="Fechar" aria-label="Fechar"></button>
     </div>
     <iframe id="pFrame" title="PDF"></iframe>
+  </div>
+</div>
+
+<!-- escolher repertório para uma música -->
+<div class="overlay" id="picker" aria-hidden="true">
+  <div class="dlg small glass" role="dialog" aria-modal="true" aria-labelledby="pkTitle">
+    <h3 id="pkTitle"></h3>
+    <p style="margin-bottom:6px">Escolha os repertórios desta música</p>
+    <div class="pklist" id="pkList"></div>
+    <div class="btns"><button class="btn teal" id="pkNew" type="button"></button><button class="btn" id="pkClose" type="button">Concluir</button></div>
+  </div>
+</div>
+
+<!-- nome do repertório -->
+<div class="overlay" id="nameDlg" aria-hidden="true">
+  <div class="dlg small glass" role="dialog" aria-modal="true" aria-labelledby="ndTitle">
+    <h3 id="ndTitle"></h3>
+    <form id="ndForm" autocomplete="off">
+      <input type="text" id="ndInput" maxlength="60" placeholder="Ex.: Culto de domingo" aria-label="Nome do repertório">
+      <div class="btns" style="margin-top:22px"><button class="btn" id="ndNo" type="button">Cancelar</button><button class="btn primary" id="ndYes" type="submit">Salvar</button></div>
+    </form>
   </div>
 </div>
 
@@ -421,7 +490,9 @@ const ICON={
   next:SV('<path d="M9 5l7 7-7 7"/>'),
   grip:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>',
   quote:SV('<path d="M4 6h16M4 12h16M4 18h10"/>'),
-  chev:SV('<path d="M6 9l6 6 6-6"/>')
+  chev:SV('<path d="M6 9l6 6 6-6"/>'),
+  sync:SV('<path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/><path d="M3 12A9 9 0 0 1 18.5 5.8L21 8"/><path d="M21 3v5h-5"/>'),
+  github:SV('<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>')
 };
 function svgEl(n){const t=document.createElement('template');t.innerHTML=ICON[n];return t.content.firstElementChild}
 function setIcon(sel,n){const e=$(sel);e.textContent='';e.append(svgEl(n))}
@@ -613,21 +684,36 @@ function parseSongFromPdfText(txt){
 }
 
 /* =================== estado & armazenamento =================== */
+function loadReps(){
+  const r=store.get('trhub.reps.v1',null);
+  if(Array.isArray(r))return r.filter(x=>x&&x.id).map(x=>({id:String(x.id),name:String(x.name||'Repertório'),songs:Array.isArray(x.songs)?x.songs.map(String):[],u:+x.u||0}));
+  const old=store.get('trhub.rep.v1',[]);
+  return[{id:'default',name:'Repertório',songs:Array.isArray(old)?old.map(String):[],u:+store.get('trhub.repu.v1',0)||0}];
+}
 const state={
-  songs:store.get('trhub.songs.v1',[]),
-  rep:store.get('trhub.rep.v1',[]),
+  songs:(store.get('trhub.songs.v1',[])||[]).map(s=>({...s,u:s.u||s.t||0})),
+  reps:loadReps(),
+  repTomb:store.get('trhub.reptomb.v1',{}),
+  repOpen:new Set(),
+  tomb:store.get('trhub.tomb.v1',{}),
   deleted:store.get('trhub.deleted.v1',[]),
   editingId:null,
   dir:null,dirName:'',perm:'none',
   pdfs:[],
   fsa:typeof window.showDirectoryPicker==='function'
 };
-const saveSongs=()=>store.set('trhub.songs.v1',state.songs);
-const saveRep=()=>store.set('trhub.rep.v1',state.rep);
-function cleanRep(){
-  const clean=state.rep.filter((id,i,a)=>a.indexOf(id)===i&&state.songs.some(s=>s.id===id));
-  if(clean.length!==state.rep.length){state.rep=clean;saveRep()}
+const saveSongs=(sync=true)=>{store.set('trhub.songs.v1',state.songs);store.set('trhub.tomb.v1',state.tomb);if(sync)scheduleSync()};
+const saveReps=(sync=true)=>{store.set('trhub.reps.v1',state.reps);store.set('trhub.reptomb.v1',state.repTomb);if(sync)scheduleSync()};
+const touchRep=r=>{r.u=Date.now()};
+function cleanReps(){
+  let ch=false;
+  for(const r of state.reps){
+    const c=r.songs.filter((id,i,a)=>a.indexOf(id)===i&&state.songs.some(s=>s.id===id));
+    if(c.length!==r.songs.length){r.songs=c;ch=true}
+  }
+  if(ch)saveReps(false);
 }
+if(state.reps[0])state.repOpen.add(state.reps[0].id);
 
 function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('trhub',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function idbGet(k){const db=await idb();return new Promise((res,rej)=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
@@ -646,7 +732,7 @@ function importFromPdfs(){
   const fresh=state.pdfs.filter(p=>p.song&&!state.songs.some(s=>s.id===p.song.id)&&!state.deleted.includes(p.song.id)).map(p=>p.song).sort((a,b)=>a.t-b.t);
   if(!fresh.length)return;
   const seen=new Set();
-  for(const s of fresh){if(seen.has(s.id))continue;seen.add(s.id);state.songs.push(s)}
+  for(const s of fresh){if(seen.has(s.id))continue;seen.add(s.id);state.songs.push({...s,u:s.u||s.t||Date.now()})}
   saveSongs();
   toast(seen.size+(seen.size>1?' músicas carregadas':' música carregada')+' dos PDFs da pasta','ok');
 }
@@ -741,10 +827,9 @@ async function savePdf(song){
 /* =================== renderização =================== */
 function renderStats(){
   $('#stSongs').textContent=state.songs.length;
-  $('#stRep').textContent=state.rep.length;
+  $('#stRep').textContent=state.reps.length;
   $('#stPdfs').textContent=state.pdfs.length;
   const c=$('#cntSongs');c.hidden=!state.songs.length;c.textContent=state.songs.length+(state.songs.length>1?' músicas':' música');
-  const r=$('#cntRep');r.hidden=!state.rep.length;r.textContent=state.rep.length+(state.rep.length>1?' músicas':' música');
 }
 function iconBtn(cls,ico,title,fn,disabled){
   const b=h('button',{class:'ib '+cls,type:'button',title,'aria-label':title,disabled:!!disabled,onclick:e=>{e.stopPropagation();fn()}});
@@ -754,8 +839,8 @@ function renderSongs(newId){
   const ol=$('#songList');ol.textContent='';
   if(!state.songs.length){ol.append(h('li',{class:'empty'},'Nenhuma música inserida ainda. Preencha os campos acima e clique em Inserir.'));return}
   state.songs.forEach((s,i)=>{
-    const inRep=state.rep.includes(s.id);
-    const rb=iconBtn('rep'+(inRep?' on':''),inRep?'check':'plus',inRep?'Remover do repertório':'Adicionar ao repertório',()=>toggleRep(s.id));
+    const inRep=state.reps.some(r=>r.songs.includes(s.id));
+    const rb=iconBtn('rep'+(inRep?' on':''),inRep?'check':'plus',inRep?'Repertórios desta música':'Adicionar a um repertório',()=>repButton(s.id));
     rb.setAttribute('aria-pressed',inRep?'true':'false');
     const li=h('li',{class:'song'+(s.id===newId?' new':''),tabindex:'0',role:'button','aria-label':'Abrir letra de '+s.name,
       onclick:()=>openViewer(s.id),
@@ -768,64 +853,144 @@ function renderSongs(newId){
   });
 }
 
-/* ----- repertório ----- */
-function toggleRep(id){
-  const i=state.rep.indexOf(id);
-  if(i>-1){state.rep.splice(i,1);toast('Removida do repertório')}
-  else{state.rep.push(id);toast('Adicionada ao repertório','ok')}
-  saveRep();renderAll();
+/* ----- repertórios (vários cards: criar, renomear, excluir) ----- */
+function toggleInRep(r,id){
+  const i=r.songs.indexOf(id);
+  if(i>-1)r.songs.splice(i,1);else r.songs.push(id);
+  touchRep(r);saveReps();renderAll();
 }
-function moveRep(i,j){
-  if(j<0||j>=state.rep.length||i===j||i<0)return;
-  const[x]=state.rep.splice(i,1);state.rep.splice(j,0,x);
-  saveRep();renderRep();renderStats();
+function repButton(id){
+  if(state.reps.length===1){
+    const r=state.reps[0];toggleInRep(r,id);
+    const on=r.songs.includes(id);
+    toast((on?'Adicionada a «':'Removida de «')+r.name+'»',on?'ok':'');
+    return;
+  }
+  state.pickId=id;renderPicker();openOverlay('#picker');
 }
-let dragIdx=-1;
-function renderRep(){
-  const box=$('#repBox');box.textContent='';
-  const avail=state.songs.filter(s=>!state.rep.includes(s.id));
+function renderPicker(){
+  const s=state.songs.find(x=>x.id===state.pickId);
+  if(!s){closeOverlay('#picker');return}
+  $('#pkTitle').textContent=s.name;
+  const list=$('#pkList');list.textContent='';
+  if(!state.reps.length)list.append(h('p',{class:'note'},'Você ainda não tem repertórios. Crie o primeiro abaixo.'));
+  for(const r of state.reps){
+    const on=r.songs.includes(s.id);
+    const chk=h('span',{class:'pkchk'});if(on)chk.append(svgEl('check'));
+    list.append(h('button',{class:'pkrow'+(on?' on':''),type:'button',onclick:()=>{toggleInRep(r,s.id);renderPicker()}},
+      chk,h('span',null,r.name),h('span',{class:'pkcnt'},r.songs.length+(r.songs.length===1?' música':' músicas'))));
+  }
+}
+function promptBox(title,value,ok){
+  return new Promise(res=>{
+    const o=$('#nameDlg'),inp=$('#ndInput');
+    $('#ndTitle').textContent=title;inp.value=value||'';$('#ndYes').textContent=ok||'Salvar';
+    const done=v=>{closeOverlay('#nameDlg');$('#ndForm').onsubmit=null;$('#ndNo').onclick=null;o._cancel=null;res(v)};
+    $('#ndForm').onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v){toast('Informe um nome','err');return}done(v)};
+    $('#ndNo').onclick=()=>done(null);o._cancel=()=>done(null);
+    openOverlay('#nameDlg');setTimeout(()=>{inp.focus();inp.select()},60);
+  });
+}
+async function newRep(withSong){
+  const name=await promptBox('Novo repertório','','Criar');
+  if(!name)return null;
+  const r={id:uid(),name,songs:withSong?[withSong]:[],u:Date.now()};
+  state.reps.push(r);state.repOpen.add(r.id);
+  saveReps();renderAll();toast('Repertório «'+name+'» criado','ok');
+  return r;
+}
+async function renameRep(r){
+  const n=await promptBox('Renomear repertório',r.name,'Salvar');
+  if(!n||n===r.name)return;
+  r.name=n;touchRep(r);saveReps();renderAll();toast('Repertório renomeado','ok');
+}
+async function deleteRep(r){
+  if(!await confirmBox('Excluir repertório?','«'+r.name+'» será excluído. As músicas continuam salvas.','Excluir'))return;
+  state.reps=state.reps.filter(x=>x!==r);state.repTomb[r.id]=Date.now();state.repOpen.delete(r.id);
+  saveReps();renderAll();toast('Repertório excluído','ok');
+}
+function moveInRep(r,i,j){
+  if(j<0||j>=r.songs.length||i===j||i<0)return;
+  const[x]=r.songs.splice(i,1);r.songs.splice(j,0,x);
+  touchRep(r);saveReps();renderAll();
+}
+const drag={r:null,i:-1};
+function repBody(r){
+  const box=h('div');
+  const avail=state.songs.filter(s=>!r.songs.includes(s.id));
   const sel=h('select',{'aria-label':'Música para adicionar ao repertório'},
-    h('option',{value:''},!state.songs.length?'Insira músicas primeiro':avail.length?'Escolha uma música…':'Todas as músicas já estão no repertório'),
+    h('option',{value:''},!state.songs.length?'Insira músicas primeiro':avail.length?'Escolha uma música…':'Todas as músicas já estão neste repertório'),
     avail.map(s=>h('option',{value:s.id},s.name+(s.key?'  ('+s.key+')':''))));
   sel.disabled=!avail.length;
   const add=h('button',{class:'btn teal',type:'button',disabled:!avail.length,onclick:()=>{
     if(!sel.value){toast('Escolha uma música para adicionar','err');return}
-    state.rep.push(sel.value);saveRep();renderAll();
+    r.songs.push(sel.value);touchRep(r);saveReps();renderAll();
   }},svgEl('plus'),'Adicionar');
   box.append(h('div',{class:'repadd'},sel,add));
-  if(state.rep.length){
-    const bar=h('div',{class:'repbar'},
-      h('button',{class:'btn sm primary',type:'button',onclick:()=>openViewer(state.rep[0],[...state.rep])},svgEl('play'),'Abrir repertório'),
-      avail.length>1?h('button',{class:'btn sm',type:'button',onclick:()=>{state.rep.push(...avail.map(s=>s.id));saveRep();renderAll()}},'Adicionar todas'):null,
+  if(r.songs.length){
+    box.append(h('div',{class:'repbar'},
+      h('button',{class:'btn sm primary',type:'button',onclick:()=>openViewer(r.songs[0],[...r.songs],r.name)},svgEl('play'),'Abrir repertório'),
+      avail.length>1?h('button',{class:'btn sm',type:'button',onclick:()=>{r.songs.push(...avail.map(s=>s.id));touchRep(r);saveReps();renderAll()}},'Adicionar todas'):null,
       h('button',{class:'btn sm ghost',type:'button',onclick:async()=>{
-        if(await confirmBox('Limpar repertório?','As músicas continuam salvas; apenas a ordem do repertório será removida.','Limpar')){state.rep=[];saveRep();renderAll();toast('Repertório limpo')}
-      }},'Limpar'));
-    box.append(bar);
+        if(await confirmBox('Limpar repertório?','As músicas continuam salvas; apenas a lista deste repertório será esvaziada.','Limpar')){r.songs=[];touchRep(r);saveReps();renderAll();toast('Repertório limpo')}
+      }},'Limpar')));
+  }else{
+    box.append(h('div',{class:'empty'},'Este repertório está vazio. Adicione músicas acima ou pelo botão + em cada música, e organize na ordem em que deseja abrir.'));
+    return box;
   }
-  if(!state.rep.length){box.append(h('div',{class:'empty'},'Seu repertório está vazio. Adicione músicas acima ou pelo botão + em cada música, e organize na ordem em que deseja abrir.'));return}
   const ol=h('ol',{class:'rep'});
-  state.rep.forEach((id,i)=>{
+  r.songs.forEach((id,i)=>{
     const s=state.songs.find(x=>x.id===id);if(!s)return;
     const li=h('li',{class:'ritem',tabindex:'0',role:'button',draggable:'true','aria-label':'Abrir '+s.name,
-      onclick:()=>openViewer(id,[...state.rep]),
-      onkeydown:e=>{if((e.key==='Enter'||e.key===' ')&&e.target===li){e.preventDefault();openViewer(id,[...state.rep])}},
-      ondragstart:e=>{dragIdx=i;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',String(i))}catch{}li.classList.add('dragging')},
+      onclick:()=>openViewer(id,[...r.songs],r.name),
+      onkeydown:e=>{if((e.key==='Enter'||e.key===' ')&&e.target===li){e.preventDefault();openViewer(id,[...r.songs],r.name)}},
+      ondragstart:e=>{drag.r=r;drag.i=i;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',String(i))}catch{}li.classList.add('dragging')},
       ondragend:()=>{li.classList.remove('dragging');ol.querySelectorAll('.over').forEach(x=>x.classList.remove('over'))},
-      ondragover:e=>{e.preventDefault();li.classList.add('over')},
+      ondragover:e=>{if(drag.r===r){e.preventDefault();li.classList.add('over')}},
       ondragleave:()=>li.classList.remove('over'),
-      ondrop:e=>{e.preventDefault();li.classList.remove('over');moveRep(dragIdx,i);dragIdx=-1}},
+      ondrop:e=>{e.preventDefault();li.classList.remove('over');if(drag.r===r)moveInRep(r,drag.i,i);drag.r=null;drag.i=-1}},
       h('span',{class:'grip',title:'Arraste para reordenar'},svgEl('grip')),
       h('span',{class:'idx'},String(i+1).padStart(2,'0')),
       h('span',{class:'sname'},s.name),
       h('span',{class:'skey'},s.key?'Tom '+s.key:''),
       h('span',{class:'acts'},
-        iconBtn('',  'up','Mover para cima',()=>moveRep(i,i-1),i===0),
-        iconBtn('','down','Mover para baixo',()=>moveRep(i,i+1),i===state.rep.length-1),
-        iconBtn('del','x','Remover do repertório',()=>{state.rep.splice(i,1);saveRep();renderAll()})));
+        iconBtn('','up','Mover para cima',()=>moveInRep(r,i,i-1),i===0),
+        iconBtn('','down','Mover para baixo',()=>moveInRep(r,i,i+1),i===r.songs.length-1),
+        iconBtn('del','x','Remover do repertório',()=>{r.songs.splice(i,1);touchRep(r);saveReps();renderAll()})));
     ol.append(li);
   });
   box.append(ol);
+  return box;
 }
+function buildRepCard(r){
+  const open=state.repOpen.has(r.id);
+  const chev=h('span',{class:'chev','aria-hidden':'true'});chev.append(svgEl('chev'));
+  const ico=h('span',{class:'cico pool'});ico.append(svgEl('list'));
+  const n=r.songs.length;
+  const head=h('div',{class:'chead',role:'button',tabindex:'0','aria-expanded':open?'true':'false'},
+    ico,h('h2',null,r.name),h('span',{class:'cnt'},n+(n===1?' música':' músicas')),
+    h('span',{class:'racts'},iconBtn('edit','edit','Renomear repertório',()=>renameRep(r)),iconBtn('del','del','Excluir repertório',()=>deleteRep(r))),
+    chev);
+  const card=h('div',{class:'card glass rcard'+(open?'':' collapsed')},head,
+    h('div',{class:'cwrap'},h('div',{class:'cbody'},h('div',{class:'cin'},repBody(r)))));
+  const toggle=()=>{
+    const wasClosed=card.classList.contains('collapsed');
+    card.classList.toggle('collapsed',!wasClosed);
+    head.setAttribute('aria-expanded',wasClosed?'true':'false');
+    if(wasClosed)state.repOpen.add(r.id);else state.repOpen.delete(r.id);
+  };
+  head.addEventListener('click',toggle);
+  head.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===head){e.preventDefault();toggle()}});
+  return card;
+}
+function renderReps(){
+  const box=$('#repCards');box.textContent='';
+  if(!state.reps.length){box.append(h('div',{class:'card glass'},h('div',{class:'empty'},'Nenhum repertório ainda. Clique em «Novo repertório» para criar o primeiro.')));return}
+  for(const r of state.reps)box.append(buildRepCard(r));
+}
+$('#btnNewRep').addEventListener('click',()=>newRep());
+$('#pkNew').addEventListener('click',async()=>{const r=await newRep(state.pickId);if(r)renderPicker()});
+$('#pkClose').addEventListener('click',()=>closeOverlay('#picker'));
 
 /* ----- PDFs ----- */
 function renderPdfs(){
@@ -856,7 +1021,7 @@ function renderPdfs(){
   }
   box.append(ul);
 }
-function renderAll(newId){renderStats();renderSongs(newId);renderRep();renderPdfs()}
+function renderAll(newId){renderStats();renderSongs(newId);renderReps();renderPdfs()}
 
 /* =================== formulário =================== */
 const F={name:$('#fName'),key:$('#fKey'),lyrics:$('#fLyrics')};
@@ -879,15 +1044,17 @@ $('#songForm').addEventListener('submit',e=>{
   if(!name){toast('Informe o nome da música','err');F.name.focus();return}
   if(!lyrics.trim()){toast('Informe a letra da música','err');F.lyrics.focus();return}
   let newId=null;
+  const gh=ghCfg(),auto=!!(gh.token&&gh.auto);
+  const label=state.editingId?'Música atualizada':'Música inserida';
   if(state.editingId){
     const s=state.songs.find(x=>x.id===state.editingId);
-    if(s){s.name=name;s.key=key;s.lyrics=lyrics}
-    toast('Música atualizada','ok');
+    if(s){s.name=name;s.key=key;s.lyrics=lyrics;s.u=Date.now()}
   }else{
-    newId=uid();state.songs.push({id:newId,name,key,lyrics,t:Date.now()});
-    toast('Música inserida','ok');
+    newId=uid();const now=Date.now();state.songs.push({id:newId,name,key,lyrics,t:now,u:now});
   }
-  saveSongs();resetForm();renderAll(newId);
+  saveSongs(false);resetForm();renderAll(newId);
+  if(auto)ghSync(label+' e salva no GitHub');
+  else toast(label+' (salva só neste aparelho; informe o token no card GitHub para salvar no GitHub)','ok');
   if(newId){const li=$('#songList').lastElementChild;if(li)li.scrollIntoView({behavior:'smooth',block:'nearest'})}
 });
 
@@ -908,8 +1075,9 @@ async function askDelete(id){
   if(!ok)return;
   let removed=!pdf;
   if(pdf&&state.dir&&await ensurePerm(true)){try{await state.dir.removeEntry(pdf.name);removed=true}catch{}}
-  state.songs=state.songs.filter(x=>x.id!==id);saveSongs();
-  state.rep=state.rep.filter(x=>x!==id);saveRep();
+  state.songs=state.songs.filter(x=>x.id!==id);state.tomb[id]=Date.now();saveSongs(false);
+  for(const r of state.reps)if(r.songs.includes(id)){r.songs=r.songs.filter(x=>x!==id);touchRep(r)}
+  saveReps();
   if(!removed){state.deleted.push(id);store.set('trhub.deleted.v1',state.deleted)}
   if(state.editingId===id)resetForm();
   if(state.dir&&state.perm==='granted')await scanDir();else{if(removed)state.pdfs=state.pdfs.filter(p=>p!==pdf);renderAll()}
@@ -930,7 +1098,7 @@ function closeOverlay(sel){
 function dismissTop(){
   const o=openStack[openStack.length-1];if(!o)return;
   if(o._cancel)return o._cancel();
-  if(o.id==='viewer')closeViewer();else if(o.id==='pdfView')closePdf();
+  if(o.id==='viewer')closeViewer();else if(o.id==='pdfView')closePdf();else if(o.id==='picker')closeOverlay('#picker');
 }
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape')dismissTop();
@@ -943,7 +1111,7 @@ document.addEventListener('keydown',e=>{
 for(const o of document.querySelectorAll('.overlay'))o.addEventListener('mousedown',e=>{if(e.target===o)dismissTop()});
 
 /* =================== visualizador de letra + rolagem automática =================== */
-const V={id:null,ctx:null,raf:0,last:0,pos:0,playing:false,speed:store.get('trhub.speed',30),fs:store.get('trhub.fs',0)};
+const V={id:null,ctx:null,ctxName:'',raf:0,last:0,pos:0,playing:false,speed:store.get('trhub.speed',30),fs:store.get('trhub.fs',0)};
 const vBody=$('#vBody');
 function applyFont(){
   const base=window.innerWidth<600?18:20;
@@ -977,18 +1145,18 @@ function updateNav(){
   const i=V.ctx.indexOf(V.id);
   nav.hidden=false;
   $('#vPos').textContent='';
-  $('#vPos').append('Repertório · ',h('b',null,(i+1)+' / '+V.ctx.length));
+  $('#vPos').append((V.ctxName||'Repertório')+' · ',h('b',null,(i+1)+' / '+V.ctx.length));
   $('#vPrev').disabled=i<=0;$('#vNext').disabled=i>=V.ctx.length-1;
 }
 function navViewer(d){
   if(!V.ctx)return;
   const j=V.ctx.indexOf(V.id)+d;
   if(j<0||j>=V.ctx.length)return;
-  openViewer(V.ctx[j],V.ctx);
+  openViewer(V.ctx[j],V.ctx,V.ctxName);
 }
-function openViewer(id,ctx){
+function openViewer(id,ctx,name){
   const s=state.songs.find(x=>x.id===id);if(!s)return;
-  V.id=id;V.ctx=ctx||null;
+  V.id=id;V.ctx=ctx||null;V.ctxName=name||'';
   $('#vTitle').textContent=s.name;
   $('#vKey').textContent=s.key?'Tom '+s.key:'';
   renderLyrics($('#vLyrics'),s.lyrics);
@@ -999,7 +1167,7 @@ function openViewer(id,ctx){
   openOverlay('#viewer');
   if(!ctx)$('#vClose').focus({preventScroll:true});
 }
-function closeViewer(){stopScroll();closeOverlay('#viewer');V.id=null;V.ctx=null}
+function closeViewer(){stopScroll();closeOverlay('#viewer');V.id=null;V.ctx=null;V.ctxName=''}
 $('#vClose').addEventListener('click',closeViewer);
 $('#vPlay').addEventListener('click',()=>V.playing?stopScroll():startScroll());
 $('#vSpeed').addEventListener('input',e=>{V.speed=+e.target.value;store.set('trhub.speed',V.speed)});
@@ -1027,8 +1195,187 @@ $('#pClose').addEventListener('click',closePdf);
 
 $('#btnFolder').addEventListener('click',pickFolder);
 
+/* =================== GitHub (salvar as letras no repositório) =================== */
+const GH_DEF={owner:'iramalho1980',repo:'letras_musicas',branch:'main',path:'musicas/songs.json',token:'',auto:true};
+const ghCfg=()=>Object.assign({},GH_DEF,store.get('trhub.gh',{}));
+const enc=encodeURIComponent;
+const ghUrl=c=>'https://api.github.com/repos/'+enc(c.owner)+'/'+enc(c.repo)+'/contents/'+c.path.split('/').map(enc).join('/');
+const b64enc=s=>{const by=new TextEncoder().encode(s);let bin='';for(let i=0;i<by.length;i+=0x8000)bin+=String.fromCharCode.apply(null,by.subarray(i,i+0x8000));return btoa(bin)};
+const b64dec=s=>{const bin=atob(s.replace(/\s/g,''));const by=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)by[i]=bin.charCodeAt(i);return new TextDecoder('utf-8').decode(by)};
+const normRep=r=>({id:String(r.id),name:String(r.name||'Repertório'),songs:(r.songs||[]).map(String),u:+r.u||0});
+const normSong=s=>({id:String(s.id),name:String(s.name||''),key:String(s.key||''),lyrics:String(s.lyrics||''),t:+s.t||0,u:+s.u||+s.t||0});
+function buildDoc(){return{app:'TrHUB',version:1,updated:Date.now(),songs:state.songs.map(normSong),reps:state.reps.map(normRep),repTomb:{...state.repTomb},tomb:{...state.tomb}}}
+function canon(d){const t={};Object.keys(d.tomb||{}).sort().forEach(k=>t[k]=d.tomb[k]);const rt={};Object.keys(d.repTomb||{}).sort().forEach(k=>rt[k]=d.repTomb[k]);return JSON.stringify({s:(d.songs||[]).map(normSong),r:(d.reps||[]).map(normRep),t,rt})}
+function mergeRemote(doc){
+  const before=canon(buildDoc());
+  const rs=(doc.songs||[]).filter(s=>s&&s.id).map(normSong);
+  const R=new Map(rs.map(s=>[s.id,s]));
+  const tomb={...(doc.tomb||{})};
+  for(const[k,v]of Object.entries(state.tomb))if(!(tomb[k]>=v))tomb[k]=v;
+  const out=[],used=new Set();
+  for(const l of state.songs.map(normSong)){const r=R.get(l.id);out.push(r&&r.u>l.u?r:l);used.add(l.id)}
+  rs.filter(r=>!used.has(r.id)).sort((a,b)=>a.t-b.t).forEach(r=>out.push(r));
+  const alive=out.filter(s=>{if(tomb[s.id]>=s.u)return false;delete tomb[s.id];return true});
+  const remoteReps=Array.isArray(doc.reps)?doc.reps.filter(r=>r&&r.id).map(normRep)
+    :((doc.rep&&doc.rep.length)?[normRep({id:'default',name:'Repertório',songs:doc.rep,u:doc.repU})]:[]);
+  const rt={...(doc.repTomb||{})};
+  for(const[k,v]of Object.entries(state.repTomb))if(!(rt[k]>=v))rt[k]=v;
+  const RR=new Map(remoteReps.map(r=>[r.id,r]));
+  const outR=[],usedR=new Set();
+  for(const l of state.reps.map(normRep)){
+    const r=RR.get(l.id);
+    if(!r&&l.u===0&&!l.songs.length&&remoteReps.length)continue;
+    outR.push(r&&r.u>l.u?r:l);usedR.add(l.id);
+  }
+  remoteReps.filter(r=>!usedR.has(r.id)).forEach(r=>outR.push(r));
+  const aliveR=outR.filter(r=>{if(rt[r.id]>=r.u&&rt[r.id]>0)return false;delete rt[r.id];return true});
+  for(const r of aliveR)r.songs=r.songs.filter((id,i,a)=>a.indexOf(id)===i&&alive.some(s=>s.id===id));
+  const hadAny=state.reps.length;
+  state.songs=alive;state.tomb=tomb;state.reps=aliveR;state.repTomb=rt;
+  if(!hadAny&&aliveR[0]&&!state.repOpen.size)state.repOpen.add(aliveR[0].id);
+  const changed=canon(buildDoc())!==before;
+  if(changed){saveSongs(false);saveReps(false);renderAll()}
+  return changed;
+}
+async function ghFetch(c,method,url,body,raw){
+  const headers={Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json'};
+  if(c.token)headers.Authorization='Bearer '+c.token;
+  if(body)headers['Content-Type']='application/json';
+  try{return await fetch(url,{method,headers,body:body?JSON.stringify(body):undefined,cache:'no-store'})}
+  catch{throw new Error('Sem conexão com o GitHub. Verifique a internet.')}
+}
+function ghText(s,m){
+  if(s===401)return 'Token inválido, expirado ou revogado. Gere um novo token e salve novamente.';
+  if(s===403)return /rate limit/i.test(m)?'Limite de requisições do GitHub atingido. Informe um token ou tente mais tarde.':'O token não tem permissão de escrita neste repositório (necessário: Contents → Read and write).';
+  if(s===404)return 'Repositório, branch ou arquivo não encontrado. Confira usuário, repositório e branch, e se o token tem acesso a este repositório.';
+  return 'Erro do GitHub ('+s+'): '+m;
+}
+async function ghFail(r){let m='';try{m=(await r.json()).message||''}catch{}const e=new Error(ghText(r.status,m));e.status=r.status;return e}
+async function ghRead(c){
+  const base=ghUrl(c)+'?ref='+enc(c.branch);
+  const r=await ghFetch(c,'GET',base+'&_='+Date.now());
+  if(r.status===404)return{sha:null,doc:null};
+  if(!r.ok)throw await ghFail(r);
+  const j=await r.json();
+  let txt;
+  if(j.content&&j.encoding==='base64')txt=b64dec(j.content);
+  else{const rr=await ghFetch(c,'GET',base,null,true);if(!rr.ok)throw await ghFail(rr);txt=await rr.text()}
+  let doc=null;try{doc=JSON.parse(txt)}catch{}
+  if(!doc||!Array.isArray(doc.songs))throw new Error('O arquivo '+c.path+' no GitHub não tem o formato esperado.');
+  return{sha:j.sha,doc};
+}
+function ghWrite(c,doc,sha){
+  const body={message:'TrHUB: '+doc.songs.length+' música(s) – '+new Date().toLocaleString('pt-BR'),content:b64enc(JSON.stringify(doc,null,2)),branch:c.branch};
+  if(sha)body.sha=sha;
+  return ghFetch(c,'PUT',ghUrl(c),body);
+}
+let ghBusy=false,ghQueued=false,ghQueuedManual=false,ghTimer=0;
+function setGhStatus(msg,kind){
+  const el=$('#ghStatus');if(el){el.textContent=msg;el.className='ghstatus '+(kind||'')}
+  const b=$('#btnSync');b.classList.toggle('busy',kind==='busy');
+  if(kind!=='busy'){b.classList.remove('ok','err');if(kind)b.classList.add(kind)}
+}
+function ghChip(){$('#ghChip').textContent=ghCfg().token?'Salvando no GitHub':'Somente leitura'}
+function scheduleSync(ms=1800){
+  const c=ghCfg();if(!c.token||!c.auto)return;
+  clearTimeout(ghTimer);ghTimer=setTimeout(()=>ghSync(false),ms);
+}
+async function ghSync(manual,force){
+  if(ghBusy){ghQueued=true;ghQueuedManual=ghQueuedManual||manual;return}
+  clearTimeout(ghTimer);ghBusy=true;
+  const c=ghCfg();setGhStatus('Sincronizando com o GitHub…','busy');
+  try{
+    let msg='';
+    for(let attempt=0;attempt<3;attempt++){
+      const{sha,doc}=await ghRead(c);
+      if(doc)mergeRemote(doc);
+      const local=buildDoc();
+      const same=doc&&canon(local)===canon(doc);
+      if(!doc&&!state.songs.length&&!Object.keys(state.tomb).length&&!force){msg='Nenhum arquivo de músicas no GitHub ainda.';break}
+      if(same&&!force){msg=c.token?'Tudo sincronizado com o GitHub.':'Letras carregadas do GitHub (somente leitura). Informe um token para salvar alterações.';break}
+      if(!c.token){msg='Letras carregadas do GitHub (somente leitura). Informe um token para salvar alterações.';break}
+      const res=await ghWrite(c,local,sha);
+      if(res.ok){msg='Salvo no GitHub ('+state.songs.length+' música'+(state.songs.length===1?'':'s')+').';break}
+      if(res.status===409||res.status===422){if(attempt===2)throw new Error('Conflito ao salvar no GitHub. Tente sincronizar novamente.');continue}
+      throw await ghFail(res);
+    }
+    const hh=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    setGhStatus(msg+' · '+hh,'ok');
+    if(manual)toast(typeof manual==='string'?manual:msg,'ok');
+  }catch(e){
+    setGhStatus(e.message||'Falha ao sincronizar','err');
+    if(manual)toast((typeof manual==='string'?'Salva só neste aparelho. ':'')+(e.message||'Falha ao sincronizar'),'err');
+  }finally{
+    ghBusy=false;
+    if(ghQueued){ghQueued=false;const m=ghQueuedManual;ghQueuedManual=false;setTimeout(()=>ghSync(m),300)}
+  }
+}
+async function ghTest(){
+  const c=ghCfg();
+  setGhStatus('Testando conexão…','busy');
+  try{
+    const r=await ghFetch(c,'GET','https://api.github.com/repos/'+enc(c.owner)+'/'+enc(c.repo));
+    if(!r.ok)throw await ghFail(r);
+    const j=await r.json();
+  }catch(e){setGhStatus(e.message,'err');toast(e.message,'err');return}
+  await ghSync(true,true);
+}
+function initGh(){
+  const c=ghCfg(),f={};
+  const field=(k,label,ph,type)=>{const i=h('input',{type:type||'text',value:c[k]||'',placeholder:ph||'',autocomplete:'off',autocapitalize:'off',spellcheck:'false'});f[k]=i;return h('label',null,h('span',null,label),i)};
+  f.auto=h('input',{type:'checkbox'});f.auto.checked=!!c.auto;
+  const save=()=>{
+    const n={
+      owner:f.owner.value.trim(),repo:f.repo.value.trim(),branch:f.branch.value.trim()||'main',
+      path:f.path.value.trim().replace(/^\/+/,'')||GH_DEF.path,token:f.token.value.trim(),auto:f.auto.checked
+    };
+    if(!n.owner||!n.repo){toast('Informe o usuário e o repositório','err');return false}
+    if(!/\.json$/i.test(n.path)){toast('O arquivo precisa terminar com .json','err');return false}
+    store.set('trhub.gh',n);ghChip();return true;
+  };
+  const box=$('#ghBox');box.textContent='';
+  const form=h('div',{class:'ghform'},
+    h('div',{class:'ghgrid'},field('owner','Usuário do GitHub','iramalho1980'),field('repo','Repositório','letras_musicas')),
+    h('div',{class:'ghgrid'},field('branch','Branch','main'),field('path','Arquivo das músicas','musicas/songs.json')),
+    field('token','Token de acesso (fica só neste aparelho)','github_pat_…','password'),
+    h('label',{class:'chk'},f.auto,h('span',{style:'margin:0;font-size:15px;color:var(--text)'},'Salvar no GitHub automaticamente a cada alteração')),
+    h('div',{class:'btns'},
+      h('button',{class:'btn primary',type:'button',onclick:async()=>{if(save())await ghTest()}},'Salvar e testar'),
+      h('button',{class:'btn teal',type:'button',onclick:()=>{if(save())ghSync(true)}},svgEl('sync'),'Sincronizar agora'),
+      h('button',{class:'btn',type:'button',onclick:()=>{if(save())copySetupLink()}},'Copiar link de configuração'),
+      h('button',{class:'btn ghost',type:'button',onclick:()=>{f.token.value='';save();setGhStatus('Token removido deste aparelho. Agora só é possível ler as letras.','')}},'Remover token')),
+    h('div',{class:'ghstatus',id:'ghStatus'},'Ainda não sincronizado.'),
+    (()=>{const p=h('p',{class:'ghnote'});
+      p.append('As letras são gravadas em ',h('b',{style:'font-weight:300;color:var(--text)'},'musicas/songs.json'),' no repositório ',
+        h('a',{href:'https://github.com/iramalho1980/letras_musicas',target:'_blank',rel:'noopener'},'iramalho1980/letras_musicas'),
+        ' (público). Para salvar, crie um token ',h('a',{href:'https://github.com/settings/personal-access-tokens/new',target:'_blank',rel:'noopener'},'em github.com/settings/personal-access-tokens/new'),
+        ': Repository access → Only select repositories → letras_musicas; Permissions → Contents → Read and write. Cole o token acima. Ele fica apenas no navegador deste aparelho; sem token, o app só lê as letras. Para usar em outro aparelho (celular, outro computador), clique em «Copiar link de configuração», envie o link para você mesmo e abra-o uma vez no outro aparelho: o token é configurado e removido do endereço. Trate esse link como uma senha.');
+      return p})());
+  box.append(form);ghChip();
+}
+$('#btnSync').addEventListener('click',()=>{
+  ghSync(true);
+  if(!ghCfg().token){const card=$('#hGh').closest('.card');if(card._set)card._set(true)}
+});
+async function copySetupLink(){
+  const c=ghCfg();
+  if(!c.token){toast('Informe e salve o token primeiro','err');return}
+  const base=/^https?:/.test(location.protocol)?location.href.split('#')[0]:'https://iramalho1980.github.io/letras_musicas/';
+  const link=base+'#gh='+c.token;
+  try{await navigator.clipboard.writeText(link);toast('Link copiado. Abra-o uma vez no outro aparelho.','ok')}
+  catch{window.prompt('Copie o link de configuração:',link)}
+}
+(function(){
+  const m=/[#&]gh=([A-Za-z0-9_]+)/.exec(location.hash);
+  if(!m)return;
+  const c=ghCfg();c.token=m[1];store.set('trhub.gh',c);
+  try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+  setTimeout(()=>toast('Token do GitHub configurado neste aparelho','ok'),400);
+})();
+initGh();
+
 /* =================== ícones estáticos =================== */
-setIcon('#icoSongs','music');setIcon('#icoRep','list');setIcon('#icoPdf','pdf');
+setIcon('#icoSongs','music');setIcon('#icoReps','list');$('#btnNewRep').append(svgEl('plus'),'Novo repertório');$('#pkNew').append(svgEl('plus'),'Novo repertório');setIcon('#icoPdf','pdf');setIcon('#icoGh','github');setIcon('#btnSync','sync');
 setIcon('#vClose','x');setIcon('#pClose','x');
 $('#vPrev').append(svgEl('prev'),' Anterior');
 $('#vNext').append('Próxima ',svgEl('next'));
@@ -1036,7 +1383,7 @@ $('#btnChorus').append(svgEl('quote'),'Refrão');
 for(const s of document.querySelectorAll('.btn svg'))s.style.cssText='width:16px;height:16px';
 
 /* =================== cards recolhíveis (só o Repertório começa aberto) =================== */
-for(const card of document.querySelectorAll('main .card')){
+for(const card of document.querySelectorAll('main section.card')){
   const head=card.querySelector('.chead'),open=card.querySelector('h2').id==='hRep';
   const wrap=h('div',{class:'cwrap'}),body=h('div',{class:'cbody'}),inn=h('div',{class:'cin'});
   while(head.nextSibling)inn.append(head.nextSibling);
@@ -1045,7 +1392,7 @@ for(const card of document.querySelectorAll('main .card')){
   body.id='body-'+card.querySelector('h2').id;
   head.setAttribute('role','button');head.tabIndex=0;head.setAttribute('aria-controls',body.id);
   const set=o=>{card.classList.toggle('collapsed',!o);head.setAttribute('aria-expanded',o?'true':'false')};
-  set(open);
+  set(open);card._set=set;
   const toggle=()=>set(card.classList.contains('collapsed'));
   head.addEventListener('click',toggle);
   head.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
@@ -1053,9 +1400,9 @@ for(const card of document.querySelectorAll('main .card')){
 
 /* =================== inicialização / tela de carregamento =================== */
 async function boot(){
-  cleanRep();renderAll();
+  cleanReps();renderAll();
   const t0=performance.now(),MIN=2300;let ready=false;
-  const init=restoreDir().catch(()=>{}).then(()=>{ready=true});
+  const init=restoreDir().catch(()=>{}).then(()=>Promise.race([ghSync(false),new Promise(r=>setTimeout(r,6000))])).catch(()=>{}).then(()=>{ready=true});
   const steps=[[0,'Iniciando…'],[30,'Carregando músicas…'],[60,'Verificando pasta de PDFs…'],[88,'Preparando interface…'],[100,'Pronto']];
   const fill=$('#barFill'),pct=$('#lPct'),st=$('#lStatus'),box=$('#loader');
   await new Promise(res=>{
@@ -1070,7 +1417,7 @@ async function boot(){
     requestAnimationFrame(f);
   });
   await init;
-  cleanRep();renderAll();
+  cleanReps();renderAll();
   setTimeout(()=>{box.classList.add('hide');$('#app').classList.add('show');setTimeout(()=>box.remove(),800)},250);
 }
 boot();
