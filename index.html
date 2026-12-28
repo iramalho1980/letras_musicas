@@ -379,10 +379,6 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
       <div id="pdfBox"></div>
     </section>
 
-    <section class="card glass" aria-labelledby="hGh">
-      <div class="chead"><span class="cico" id="icoGh"></span><h2 id="hGh">GitHub</h2><span class="cnt" id="ghChip">Somente leitura</span></div>
-      <div id="ghBox"></div>
-    </section>
   </main>
 </div>
 
@@ -1273,11 +1269,10 @@ function ghWrite(c,doc,sha){
 }
 let ghBusy=false,ghQueued=false,ghQueuedManual=false,ghTimer=0;
 function setGhStatus(msg,kind){
-  const el=$('#ghStatus');if(el){el.textContent=msg;el.className='ghstatus '+(kind||'')}
-  const b=$('#btnSync');b.classList.toggle('busy',kind==='busy');
+  const b=$('#btnSync');b.title=(msg||'Sincronizar com o GitHub');b.setAttribute('aria-label',b.title);
+  b.classList.toggle('busy',kind==='busy');
   if(kind!=='busy'){b.classList.remove('ok','err');if(kind)b.classList.add(kind)}
 }
-function ghChip(){$('#ghChip').textContent=ghCfg().token?'Salvando no GitHub':'Somente leitura'}
 function scheduleSync(ms=1800){
   const c=ghCfg();if(!c.token||!c.auto)return;
   clearTimeout(ghTimer);ghTimer=setTimeout(()=>ghSync(false),ms);
@@ -1312,61 +1307,7 @@ async function ghSync(manual,force){
     if(ghQueued){ghQueued=false;const m=ghQueuedManual;ghQueuedManual=false;setTimeout(()=>ghSync(m),300)}
   }
 }
-async function ghTest(){
-  const c=ghCfg();
-  setGhStatus('Testando conexão…','busy');
-  try{
-    const r=await ghFetch(c,'GET','https://api.github.com/repos/'+enc(c.owner)+'/'+enc(c.repo));
-    if(!r.ok)throw await ghFail(r);
-    const j=await r.json();
-  }catch(e){setGhStatus(e.message,'err');toast(e.message,'err');return}
-  await ghSync(true,true);
-}
-function initGh(){
-  const c=ghCfg(),f={};
-  const field=(k,label,ph,type)=>{const i=h('input',{type:type||'text',value:k==='token'?(store.get('trhub.gh',{}).token||''):(c[k]||''),placeholder:ph||'',autocomplete:'off',autocapitalize:'off',spellcheck:'false'});f[k]=i;return h('label',null,h('span',null,label),i)};
-  f.auto=h('input',{type:'checkbox'});f.auto.checked=!!c.auto;
-  const save=()=>{
-    const n={
-      owner:f.owner.value.trim(),repo:f.repo.value.trim(),branch:f.branch.value.trim()||'main',
-      path:f.path.value.trim().replace(/^\/+/,'')||GH_DEF.path,token:f.token.value.trim(),auto:f.auto.checked
-    };
-    if(!n.owner||!n.repo){toast('Informe o usuário e o repositório','err');return false}
-    if(!/\.json$/i.test(n.path)){toast('O arquivo precisa terminar com .json','err');return false}
-    store.set('trhub.gh',n);ghChip();return true;
-  };
-  const box=$('#ghBox');box.textContent='';
-  const form=h('div',{class:'ghform'},
-    h('div',{class:'ghgrid'},field('owner','Usuário do GitHub','iramalho1980'),field('repo','Repositório','letras_musicas')),
-    h('div',{class:'ghgrid'},field('branch','Branch','main'),field('path','Arquivo das músicas','musicas/songs.json')),
-    field('token',GH_TOK?'Token de acesso (já embutido neste app; só preencha para usar outro)':'Token de acesso (fica só neste aparelho)',GH_TOK?'Embutido no app':'github_pat_…','password'),
-    h('label',{class:'chk'},f.auto,h('span',{style:'margin:0;font-size:15px;color:var(--text)'},'Salvar no GitHub automaticamente a cada alteração')),
-    h('div',{class:'btns'},
-      h('button',{class:'btn primary',type:'button',onclick:async()=>{if(save())await ghTest()}},'Salvar e testar'),
-      h('button',{class:'btn teal',type:'button',onclick:()=>{if(save())ghSync(true)}},svgEl('sync'),'Sincronizar agora'),
-      GH_TOK?null:h('button',{class:'btn',type:'button',onclick:()=>{if(save())copySetupLink()}},'Copiar link de configuração'),
-      h('button',{class:'btn ghost',type:'button',onclick:()=>{f.token.value='';save();setGhStatus('Token removido deste aparelho. Agora só é possível ler as letras.','')}},'Remover token')),
-    h('div',{class:'ghstatus',id:'ghStatus'},'Ainda não sincronizado.'),
-    (()=>{const p=h('p',{class:'ghnote'});
-      p.append('As letras são gravadas em ',h('b',{style:'font-weight:300;color:var(--text)'},'musicas/songs.json'),' no repositório ',
-        h('a',{href:'https://github.com/iramalho1980/letras_musicas',target:'_blank',rel:'noopener'},'iramalho1980/letras_musicas'),
-        ' (público). Para salvar, crie um token ',h('a',{href:'https://github.com/settings/personal-access-tokens/new',target:'_blank',rel:'noopener'},'em github.com/settings/personal-access-tokens/new'),
-        ': Repository access → Only select repositories → letras_musicas; Permissions → Contents → Read and write. Cole o token acima. Ele fica apenas no navegador deste aparelho; sem token, o app só lê as letras. Para usar em outro aparelho (celular, outro computador), clique em «Copiar link de configuração», envie o link para você mesmo e abra-o uma vez no outro aparelho: o token é configurado e removido do endereço. Trate esse link como uma senha.');
-      return p})());
-  box.append(form);ghChip();
-}
-$('#btnSync').addEventListener('click',()=>{
-  ghSync(true);
-  if(!ghCfg().token){const card=$('#hGh').closest('.card');if(card._set)card._set(true)}
-});
-async function copySetupLink(){
-  const c=ghCfg();
-  if(!c.token){toast('Informe e salve o token primeiro','err');return}
-  const base=/^https?:/.test(location.protocol)?location.href.split('#')[0]:'https://iramalho1980.github.io/letras_musicas/';
-  const link=base+'#gh='+c.token;
-  try{await navigator.clipboard.writeText(link);toast('Link copiado. Abra-o uma vez no outro aparelho.','ok')}
-  catch{window.prompt('Copie o link de configuração:',link)}
-}
+$('#btnSync').addEventListener('click',()=>ghSync(true));
 (function(){
   const m=/[#&]gh=([A-Za-z0-9_]+)/.exec(location.hash);
   if(!m)return;
@@ -1374,10 +1315,9 @@ async function copySetupLink(){
   try{history.replaceState(null,'',location.pathname+location.search)}catch{}
   setTimeout(()=>toast('Token do GitHub configurado neste aparelho','ok'),400);
 })();
-initGh();
 
 /* =================== ícones estáticos =================== */
-setIcon('#icoSongs','music');setIcon('#icoReps','list');$('#btnNewRep').append(svgEl('plus'),'Novo repertório');$('#pkNew').append(svgEl('plus'),'Novo repertório');setIcon('#icoPdf','pdf');setIcon('#icoGh','github');setIcon('#btnSync','sync');
+setIcon('#icoSongs','music');setIcon('#icoReps','list');$('#btnNewRep').append(svgEl('plus'),'Novo repertório');$('#pkNew').append(svgEl('plus'),'Novo repertório');setIcon('#icoPdf','pdf');setIcon('#btnSync','sync');
 setIcon('#vClose','x');setIcon('#pClose','x');
 $('#vPrev').append(svgEl('prev'),' Anterior');
 $('#vNext').append('Próxima ',svgEl('next'));
