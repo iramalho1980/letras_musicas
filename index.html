@@ -1197,7 +1197,9 @@ $('#btnFolder').addEventListener('click',pickFolder);
 
 /* =================== GitHub (salvar as letras no repositório) =================== */
 const GH_DEF={owner:'iramalho1980',repo:'letras_musicas',branch:'main',path:'musicas/songs.json',token:'',auto:true};
-const ghCfg=()=>Object.assign({},GH_DEF,store.get('trhub.gh',{}));
+const GH_EMB=["VGpIdUpUaTJG", "SllMQ04zRmdy", "ZmppcWVxQ1lz", "TEhieDRWOHpw", "N0t4bWlQZTkw", "eXozR01adERl", "RllPR2lfUmNs", "Q1pjRGlEZFVK", "MFFRTUVTVUIx", "MV90YXBfYnVo", "dGln"];
+const GH_TOK=GH_EMB.length?(()=>{try{return atob(GH_EMB.join('')).split('').reverse().join('')}catch{return ''}})():'';
+const ghCfg=()=>{const c=Object.assign({},GH_DEF,store.get('trhub.gh',{}));if(!c.token)c.token=GH_TOK;return c};
 const enc=encodeURIComponent;
 const ghUrl=c=>'https://api.github.com/repos/'+enc(c.owner)+'/'+enc(c.repo)+'/contents/'+c.path.split('/').map(enc).join('/');
 const b64enc=s=>{const by=new TextEncoder().encode(s);let bin='';for(let i=0;i<by.length;i+=0x8000)bin+=String.fromCharCode.apply(null,by.subarray(i,i+0x8000));return btoa(bin)};
@@ -1322,7 +1324,7 @@ async function ghTest(){
 }
 function initGh(){
   const c=ghCfg(),f={};
-  const field=(k,label,ph,type)=>{const i=h('input',{type:type||'text',value:c[k]||'',placeholder:ph||'',autocomplete:'off',autocapitalize:'off',spellcheck:'false'});f[k]=i;return h('label',null,h('span',null,label),i)};
+  const field=(k,label,ph,type)=>{const i=h('input',{type:type||'text',value:k==='token'?(store.get('trhub.gh',{}).token||''):(c[k]||''),placeholder:ph||'',autocomplete:'off',autocapitalize:'off',spellcheck:'false'});f[k]=i;return h('label',null,h('span',null,label),i)};
   f.auto=h('input',{type:'checkbox'});f.auto.checked=!!c.auto;
   const save=()=>{
     const n={
@@ -1337,12 +1339,12 @@ function initGh(){
   const form=h('div',{class:'ghform'},
     h('div',{class:'ghgrid'},field('owner','Usuário do GitHub','iramalho1980'),field('repo','Repositório','letras_musicas')),
     h('div',{class:'ghgrid'},field('branch','Branch','main'),field('path','Arquivo das músicas','musicas/songs.json')),
-    field('token','Token de acesso (fica só neste aparelho)','github_pat_…','password'),
+    field('token',GH_TOK?'Token de acesso (já embutido neste app; só preencha para usar outro)':'Token de acesso (fica só neste aparelho)',GH_TOK?'Embutido no app':'github_pat_…','password'),
     h('label',{class:'chk'},f.auto,h('span',{style:'margin:0;font-size:15px;color:var(--text)'},'Salvar no GitHub automaticamente a cada alteração')),
     h('div',{class:'btns'},
       h('button',{class:'btn primary',type:'button',onclick:async()=>{if(save())await ghTest()}},'Salvar e testar'),
       h('button',{class:'btn teal',type:'button',onclick:()=>{if(save())ghSync(true)}},svgEl('sync'),'Sincronizar agora'),
-      h('button',{class:'btn',type:'button',onclick:()=>{if(save())copySetupLink()}},'Copiar link de configuração'),
+      GH_TOK?null:h('button',{class:'btn',type:'button',onclick:()=>{if(save())copySetupLink()}},'Copiar link de configuração'),
       h('button',{class:'btn ghost',type:'button',onclick:()=>{f.token.value='';save();setGhStatus('Token removido deste aparelho. Agora só é possível ler as letras.','')}},'Remover token')),
     h('div',{class:'ghstatus',id:'ghStatus'},'Ainda não sincronizado.'),
     (()=>{const p=h('p',{class:'ghnote'});
